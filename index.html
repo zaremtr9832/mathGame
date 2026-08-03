@@ -1,0 +1,503 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی ریاضی کلاس ششم | دبستان ایمان شول</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #f9f3e6 0%, #ffe9c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .game-container {
+            max-width: 700px;
+            width: 100%;
+            background: #fff9ee;
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2), 0 8px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px 25px 40px;
+            border: 2px solid #d9b382;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .game-container::before {
+            content: "✏️ 📐";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fce6c8;
+            padding: 0 20px;
+            font-size: 28px;
+            border-radius: 40px;
+            letter-spacing: 6px;
+            border: 2px solid #c29a6b;
+            background-color: #fff3e0;
+        }
+        .header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #dbb386;
+            padding-bottom: 15px;
+        }
+        .school-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6b3f1f;
+            background: #f5dbb1;
+            display: inline-block;
+            padding: 6px 25px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -3px 0 #b5834b;
+            margin-bottom: 8px;
+        }
+        .teacher-name {
+            font-size: 1.4rem;
+            color: #3d2b1a;
+            background: #fce2c1;
+            padding: 8px 25px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 700;
+            border: 2px solid #c79a6a;
+            margin-top: 5px;
+            box-shadow: 0 3px 0 #b5834b;
+        }
+        .teacher-title {
+            font-size: 1.1rem;
+            color: #5a3a20;
+            background: #f5e3cc;
+            padding: 4px 18px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+            font-weight: 600;
+            border: 1px solid #c79a6a;
+        }
+        .game-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #4e2b12;
+            margin: 10px 0 0;
+            text-shadow: 2px 2px 0 #ebd3b0;
+            letter-spacing: 1px;
+        }
+        .game-title span {
+            background: #dba870;
+            padding: 0 12px;
+            border-radius: 30px;
+            color: #2f1b0c;
+        }
+        .welcome-message {
+            background: #fef3e2;
+            border-radius: 40px;
+            padding: 12px 20px;
+            margin: 10px 0 15px;
+            border: 2px solid #caa072;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3d2b1a;
+            text-align: center;
+        }
+        .welcome-message span {
+            color: #7a4d1f;
+            background: #f5dbb1;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .question-box {
+            background: #fef3e2;
+            border-radius: 50px;
+            padding: 25px 20px;
+            margin: 20px 0 25px;
+            border: 3px solid #caa072;
+            box-shadow: inset 0 6px 10px rgba(110, 70, 30, 0.1);
+        }
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #2f1d0b;
+            text-align: center;
+            line-height: 1.6;
+            min-height: 4rem;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0 25px;
+        }
+        .option-btn {
+            background: #f6e5cf;
+            border: 3px solid #b58b5e;
+            border-radius: 60px;
+            padding: 18px 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3b2715;
+            box-shadow: 0 5px 0 #8f6a41;
+            transition: all 0.08s linear;
+            cursor: pointer;
+            text-align: center;
+            letter-spacing: 0.5px;
+            background: #fbefde;
+        }
+        .option-btn:hover {
+            transform: scale(0.97);
+            background: #fae2c4;
+        }
+        .option-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #7a5937;
+        }
+        .option-btn.correct-glow {
+            background: #a7d6a7;
+            border-color: #2f7a2f;
+            box-shadow: 0 0 0 3px #4caf50;
+            transform: scale(0.98);
+        }
+        .option-btn.wrong-glow {
+            background: #e6a8a8;
+            border-color: #a13d3d;
+            box-shadow: 0 0 0 3px #d9534f;
+            transform: scale(0.98);
+        }
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: scale(0.96);
+            box-shadow: 0 2px 0 #7a5937;
+        }
+        .feedback-area {
+            background: #f5e3cc;
+            border-radius: 50px;
+            padding: 14px 18px;
+            margin: 12px 0 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 500;
+            border: 2px solid #b78b60;
+            min-height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-area {
+            display: flex;
+            justify-content: space-between;
+            background: #dbbd99;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c1b0b;
+            border: 2px solid #a77b4e;
+            margin: 15px 0 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .score-box {
+            background: #281b0e;
+            color: #f7e5cd;
+            padding: 4px 22px;
+            border-radius: 40px;
+            letter-spacing: 1px;
+        }
+        .next-btn {
+            background: #bf8f5a;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 20px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #201508;
+            width: 100%;
+            border-bottom: 6px solid #7c5d39;
+            transition: 0.07s linear;
+            cursor: pointer;
+            background: #dbb07b;
+            margin-top: 10px;
+            box-shadow: 0 6px 0 #8f6b41;
+            letter-spacing: 2px;
+        }
+        .next-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #7a5937;
+        }
+        .next-btn:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #7a5937;
+            pointer-events: none;
+        }
+        .reset-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .reset-btn {
+            background: #b7a084;
+            border: 2px solid #6d533a;
+            border-radius: 40px;
+            padding: 10px 28px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #261b10;
+            cursor: pointer;
+            transition: 0.08s;
+            background: #d4bea5;
+            box-shadow: 0 4px 0 #6d533a;
+        }
+        .reset-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #6d533a;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #5e4029;
+            font-weight: 500;
+            border-top: 2px solid #caac89;
+            padding-top: 15px;
+            font-size: 1rem;
+        }
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .question-text {
+                font-size: 1.4rem;
+            }
+            .option-btn {
+                font-size: 1.2rem;
+                padding: 14px 4px;
+            }
+            .game-title {
+                font-size: 1.8rem;
+            }
+            .teacher-name {
+                font-size: 1.1rem;
+                padding: 5px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="header">
+        <div class="school-name">🏫 دبستان ایمان شول</div>
+        <div class="teacher-name">👩‍🏫 طاهره بهمنه‌ء</div>
+        <div class="teacher-title">آموزگار پایهٔ ششم</div>
+        <div class="game-title"><span>🎲</span> ریاضی ششم <span>🧮</span></div>
+        
+        <div class="welcome-message">
+            🌸 به بازی ریاضی خوش آمدید! <br>
+            با <span>آموزگار مهربان، سرکار خانم طاهره بهمنه‌ء</span> همراه باشید.
+        </div>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text" id="questionDisplay">بارگذاری سوال ...</div>
+    </div>
+
+    <div class="options-grid" id="optionsContainer">
+        <button class="option-btn" data-index="0">...</button>
+        <button class="option-btn" data-index="1">...</button>
+        <button class="option-btn" data-index="2">...</button>
+        <button class="option-btn" data-index="3">...</button>
+    </div>
+
+    <div class="feedback-area" id="feedbackMessage">🌟 به بازی ریاضی خوش آمدید!</div>
+
+    <div class="score-area">
+        <span>🏅 امتیاز: <span id="scoreDisplay" class="score-box">۰</span></span>
+        <span>📌 سوال <span id="questionCounter" class="score-box">۱</span> از <span id="totalQuestions">۱۰</span></span>
+    </div>
+
+    <button class="next-btn" id="nextButton">➡️ سوال بعدی</button>
+
+    <div class="reset-area">
+        <button class="reset-btn" id="resetButton">🔄 بازی جدید</button>
+    </div>
+    <div class="footer">✨ ریاضی ششم دبستان ✨</div>
+</div>
+
+<script>
+    (function() {
+        const questions = [
+            {
+                question: "حاصل ۳ × (۴ + ۲) − ۵ ؟",
+                options: ["۱۳", "۱۵", "۱۱", "۹"],
+                correct: 0
+            },
+            {
+                question: "کسر ۱۲/۱۶ را ساده‌تر بنویسید.",
+                options: ["۳/۴", "۶/۸", "۲/۳", "۴/۶"],
+                correct: 0
+            },
+            {
+                question: "مساحت مستطیلی به طول ۸ و عرض ۵ چقدر است؟",
+                options: ["۴۰", "۲۶", "۳۲", "۴۵"],
+                correct: 0
+            },
+            {
+                question: "۳/۴ + ۱/۲ = ?",
+                options: ["۵/۴", "۱/۴", "۳/۶", "۱"],
+                correct: 0
+            },
+            {
+                question: "حاصل ۲٫۵ + ۱٫۷۵ = ?",
+                options: ["۴٫۲۵", "۳٫۲۵", "۴٫۷۵", "۳٫۷۵"],
+                correct: 0
+            },
+            {
+                question: "محیط مربعی به ضلع ۶ سانتی‌متر؟",
+                options: ["۲۴", "۳۶", "۱۲", "۲۰"],
+                correct: 0
+            },
+            {
+                question: "بزرگترین عدد اول بین ۲۰ تا ۳۰ کدام است؟",
+                options: ["۲۹", "۲۳", "۲۷", "۳۱"],
+                correct: 0
+            },
+            {
+                question: "حاصل (۱۲ ÷ ۳) × ۲ = ?",
+                options: ["۸", "۶", "۱۰", "۴"],
+                correct: 0
+            },
+            {
+                question: "کدام عدد مخلوط ۳ و ۲/۵ است؟",
+                options: ["۱۷/۵", "۱۳/۵", "۱۵/۵", "۱۰/۵"],
+                correct: 0
+            },
+            {
+                question: "مساحت مثلث با قاعده ۱۰ و ارتفاع ۶؟",
+                options: ["۳۰", "۶۰", "۲۰", "۴۰"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+        let selectedAnswerIndex = -1;
+        let totalQuestions = questions.length;
+
+        const questionDisplay = document.getElementById('questionDisplay');
+        const optionsBtns = document.querySelectorAll('.option-btn');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const questionCounter = document.getElementById('questionCounter');
+        const totalQuestionsSpan = document.getElementById('totalQuestions');
+        const nextButton = document.getElementById('nextButton');
+        const resetButton = document.getElementById('resetButton');
+
+        totalQuestionsSpan.textContent = totalQuestions;
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            if (!q) return;
+
+            questionDisplay.textContent = q.question;
+
+            optionsBtns.forEach((btn, i) => {
+                btn.textContent = q.options[i] || '---';
+                btn.className = 'option-btn';
+                btn.disabled = false;
+            });
+
+            isAnswered = false;
+            selectedAnswerIndex = -1;
+            nextButton.disabled = true;
+            feedbackMessage.innerHTML = '🤔 کدام گزینه درست است؟';
+            questionCounter.textContent = index + 1;
+        }
+
+        function handleOptionClick(e) {
+            const btn = e.currentTarget;
+            if (isAnswered || btn.disabled) return;
+
+            const selectedIndex = parseInt(btn.dataset.index, 10);
+            const currentQ = questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === currentQ.correct);
+
+            optionsBtns.forEach((optionBtn, idx) => {
+                optionBtn.disabled = true;
+                if (idx === currentQ.correct) {
+                    optionBtn.classList.add('correct-glow');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    optionBtn.classList.add('wrong-glow');
+                }
+            });
+
+            if (isCorrect) {
+                score += 10;
+                feedbackMessage.innerHTML = '✅ پاسخ درست! 🎉  +۱۰ امتیاز';
+            } else {
+                feedbackMessage.innerHTML = `❌ پاسخ نادرست. پاسخ صحیح: ${currentQ.options[currentQ.correct]}`;
+            }
+
+            scoreDisplay.textContent = score;
+            isAnswered = true;
+            selectedAnswerIndex = selectedIndex;
+            nextButton.disabled = false;
+        }
+
+        optionsBtns.forEach(btn => {
+            btn.addEventListener('click', handleOptionClick);
+        });
+
+        function goToNextQuestion() {
+            if (!isAnswered) return;
+
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                renderQuestion(currentQuestionIndex);
+                nextButton.disabled = true;
+            } else {
+                feedbackMessage.innerHTML = `🎊 پایان بازی! امتیاز نهایی شما: ${score} از ${totalQuestions*10} 🎊`;
+                nextButton.disabled = true;
+                optionsBtns.forEach(btn => btn.disabled = true);
+                questionDisplay.textContent = '🌟 آفرین! بازی تمام شد!';
+            }
+        }
+
+        function resetGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            isAnswered = false;
+            selectedAnswerIndex = -1;
+
+            scoreDisplay.textContent = '۰';
+            renderQuestion(0);
+            nextButton.disabled = true;
+            feedbackMessage.innerHTML = '🔄 بازی دوباره شروع شد! موفق باشید.';
+        }
+
+        nextButton.addEventListener('click', goToNextQuestion);
+        resetButton.addEventListener('click', resetGame);
+
+        renderQuestion(0);
+        nextButton.disabled = true;
+        scoreDisplay.textContent = '۰';
+        feedbackMessage.innerHTML = '🌟 به بازی ریاضی خوش آمدید!';
+    })();
+</script>
+</body>
+</html>
